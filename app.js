@@ -160,7 +160,7 @@ function vTasks() {
 }
 let cq = '';
 function groups() {
-  const g = {};
+  const g = Object.create(null);
   S.tasks.forEach(t => { if (t.customer) (g[key(t.customer)] ||= { name: t.customer, ts: [] }).ts.push(t); });
   (dir || []).forEach(n => { g[key(n)] ||= { name: n, ts: [] }; });
   return g;
