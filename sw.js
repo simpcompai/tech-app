@@ -1,6 +1,6 @@
 importScripts('config.js');
 const mark = (id, st) => id && self.API_URL ? fetch(self.API_URL, { method: 'POST', body: JSON.stringify({ action: 'alertMark', id, st }) }).catch(() => {}) : null;
-const V = 'tech-6', SHELL = ['./', 'index.html', 'app.css', 'app.js', 'config.js', 'icon-192.png', 'logo.png', 'mark.png', 'manifest.webmanifest'];
+const V = 'tech-7', SHELL = ['./', 'index.html', 'app.css', 'app.js', 'config.js', 'icon-192.png', 'logo.png', 'mark.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(SHELL))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {

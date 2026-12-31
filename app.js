@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+const BY = '<p class="by" dir="ltr">Created by Gil Levi</p>';
 const $ = (s, r = document) => r.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = { get(k) { try { return JSON.parse(localStorage.getItem('tech_' + k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem('tech_' + k) : localStorage.setItem('tech_' + k, JSON.stringify(v)); } catch {} } };
@@ -254,7 +255,7 @@ function vSet() {
   <h2>צלצול</h2><p class="dim">מושמע כשהאפליקציה פתוחה. כשהיא סגורה, הטלפון משמיע את צליל ההתראות שלו.</p>
   <div class="chips">${Object.entries(RINGS).map(([k, r]) => `<button class="chip${m.ring === k ? ' on' : ''}" aria-pressed="${m.ring === k}" data-a="ring" data-v="${k}">${r[0]}</button>`).join('')}</div>
   <h2>${esc(m.name)}</h2><p class="dim">${esc([m.phone, m.email].filter(Boolean).join(' · '))}</p>
-  <div class="two"><button class="btn alt" data-a="pass">שינוי סיסמה</button><button class="btn bad" data-a="logout">יציאה</button></div></div>`;
+  <div class="two"><button class="btn alt" data-a="pass">שינוי סיסמה</button><button class="btn bad" data-a="logout">יציאה</button></div>${BY}</div>`;
 }
 const ST = { new: 'עוד לא נרשם', pending: 'ממתין לאישור', active: 'פעיל', off: 'חסום' };
 function vAdmin() {
@@ -275,7 +276,7 @@ function renderAuth(err) {
     must: ['בחירת סיסמה', 'הקוד הראשון חד-פעמי. בחרו סיסמה חדשה', pw('סיסמה חדשה (8 תווים לפחות)'), 'שמירה', []],
     pending: ['ההרשמה התקבלה', 'המנהל צריך לאשר אותך. אחרי האישור אפשר להיכנס.', '', 'חזרה לכניסה', []]
   }[authMode];
-  app.innerHTML = `<div class="login"><img class="logo" src="${esc(window.LOGO || 'logo.png')}" alt="Make IT Simple, SimplicITy Solutions LTD"><form id="auth"><h1>${M[0]}</h1><p>${M[1]}</p>${err ? `<div class="err" role="alert">${esc(err)}</div>` : ''}${M[2]}<button class="btn">${M[3]}</button>${M[4].map(([v, n]) => `<button type="button" class="lnk" data-a="auth" data-v="${v}">${n}</button>`).join('')}${window.DEMO_NOTE || ''}</form></div>`;
+  app.innerHTML = `<div class="login"><img class="logo" src="${esc(window.LOGO || 'logo.png')}" alt="Make IT Simple, SimplicITy Solutions LTD"><form id="auth"><h1>${M[0]}</h1><p>${M[1]}</p>${err ? `<div class="err" role="alert">${esc(err)}</div>` : ''}${M[2]}<button class="btn">${M[3]}</button>${M[4].map(([v, n]) => `<button type="button" class="lnk" data-a="auth" data-v="${v}">${n}</button>`).join('')}${window.DEMO_NOTE || ''}</form>${BY}</div>`;
 }
 async function submitAuth(f) {
   const d = Object.fromEntries(new FormData(f)), b = $('.btn', f); b.disabled = true;

@@ -95,3 +95,4 @@ nav button.on{color:#fff}nav button.on::after{content:"";position:absolute;botto
 .login .logo{display:block;width:min(300px,82%);margin:0 auto 34px}
 .login form{background:linear-gradient(145deg,#ffffff26,#ffffff0d);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid #ffffff47;border-radius:30px;padding:26px 22px;box-shadow:0 24px 70px #000a}
 .login h1{font-size:30px;font-weight:600}.login label.f input{background:#0006;border:1px solid #ffffff42;color:#fff}.login .err{background:#3a0a10;color:#ffd5d8;border:1px solid #ff4b55}.login .btn[data-demo]{background:#ffffff1f;color:#fff}
+.by{text-align:center;color:#ffffffb8;font-size:14px;letter-spacing:.03em;margin:26px 0 0}
